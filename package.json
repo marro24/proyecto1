@@ -1,0 +1,16 @@
+{
+  "name": "mi-pagina-node",
+  "version": "1.0.0",
+  "description": "Proyecto Node.js con Express y 3 rutas HTML",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "nodemon server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

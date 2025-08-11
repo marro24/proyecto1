@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Página Principal</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="container" style="text-align: center;">
+    <header>
+      <h1>Bienvenido a Mi Página</h1>
+      <p>Ejemplo básico con Node.js y Express</p>
+    </header>
+
+    <nav>
+      <a href="/">
+        <img src="https://cdn-icons-png.flaticon.com/512/1946/1946436.png" alt="icono inicio" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 6px;" />
+        Inicio
+      </a>
+      <a href="/about">
+        <img src="https://cdn-icons-png.flaticon.com/512/5285/5285633.png" alt="icono acerca de" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 6px;" />
+        Acerca de
+      </a>
+      <a href="/contact">
+        <img src="https://cdn-icons-png.flaticon.com/512/8102/8102780.png" alt="icono contacto" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 6px;" />
+        Contacto
+      </a>
+    </nav>
+
+    <main>
+      <h2>Contenido Principal</h2>
+      <p>Esta es la página de inicio de ejemplo.</p>
+      <form id="formEnviar">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required />
+        <button type="submit">Enviar</button>
+      </form>
+      <div id="respuesta"></div>
+    </main>
+
+    <footer>
+      &copy; 2025 Saul Omar
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('formEnviar');
+    const respuestaDiv = document.getElementById('respuesta');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nombre = form.nombre.value.trim();
+
+      if (!nombre) return;
+
+      try {
+        const res = await fetch('/api/enviar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre }),
+        });
+
+        const texto = await res.text();
+        respuestaDiv.textContent = texto;
+      } catch (error) {
+        respuestaDiv.textContent = 'Error al enviar los datos.';
+      }
+    });
+  </script>
+</body>
+</html>
